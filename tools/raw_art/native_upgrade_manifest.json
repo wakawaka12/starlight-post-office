@@ -1,0 +1,12 @@
+{
+  "native_generated": [
+    "xiayin_normal",
+    "ri_normal",
+    "bg_post_office_int_day",
+    "key_visual_title",
+    "cg_xiayin_confession",
+    "cg_ri_meteors"
+  ],
+  "total_target": 26,
+  "notes": "Tracks assets natively produced by generate_image (gemini-nano-banana-3). Automated 5h quota-recovery triggers append completed IDs here sequentially."
+}

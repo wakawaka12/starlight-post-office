@@ -1,0 +1,73 @@
+{
+  "name": "starlight-post-office",
+  "productName": "夏末的星轨邮局",
+  "version": "1.0.0",
+  "description": "《夏末的星轨邮局》 (Starlight Post Office at Summer's End) — 100% Pure-Love Coastal Visual Novel Desktop / Steam Build",
+  "main": "main.js",
+  "author": "Starlight Studio <hello@starlight-studio.local>",
+  "license": "Proprietary",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "steamworks.js": "^0.3.2"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.starlightstudio.postoffice",
+    "productName": "StarlightPostOffice",
+    "copyright": "Copyright © 2026 Starlight Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "steam/**/*",
+      {
+        "from": "../game",
+        "to": "game",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.games",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "category": "Game",
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ]
+    }
+  }
+}

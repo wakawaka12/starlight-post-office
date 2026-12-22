@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+node_modules/
+desktop/dist/
+desktop/out/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+local_asset_kit/archive/

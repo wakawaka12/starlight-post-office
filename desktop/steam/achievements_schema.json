@@ -1,0 +1,186 @@
+{
+  "app_name": "夏末的星轨邮局 (Starlight Post Office at Summer's End)",
+  "schema_version": 1,
+  "achievements": [
+    {
+      "api_name": "ach_arrival",
+      "display_name": {
+        "schinese": "重返潮见町",
+        "japanese": "潮見町への帰郷",
+        "english": "Return to Shiomi"
+      },
+      "description": {
+        "schinese": "推开星轨邮局沉睡十年的木门，踏出夏末重逢的第一步。",
+        "japanese": "十年ぶりに星軌郵便局の扉を開き、再会の夏を始める。",
+        "english": "Push open the wooden door of the Starlight Post Office after ten years."
+      },
+      "hidden": false,
+      "route": "common"
+    },
+    {
+      "api_name": "ach_reunion",
+      "display_name": {
+        "schinese": "蝉鸣里的青梅",
+        "japanese": "蝉時雨の再会",
+        "english": "Childhood Friend in Cicada Song"
+      },
+      "description": {
+        "schinese": "在坡道尽头与林夏音重新相遇，听见熟悉的单车铃声。",
+        "japanese": "坂道の向こうで林夏音と再会し、懐かしい自転車の鈴を聞く。",
+        "english": "Reunite with Xiayin along the coastal slope to the chime of her bicycle bell."
+      },
+      "hidden": false,
+      "route": "xiayin"
+    },
+    {
+      "api_name": "ach_stargazer",
+      "display_name": {
+        "schinese": "携星而来的旅人",
+        "japanese": "星を連れた旅人",
+        "english": "Traveler Beneath the Stars"
+      },
+      "description": {
+        "schinese": "遇见安静地携着水彩素描本来到邮局的白川璃。",
+        "japanese": "水彩スケッチブックを抱えて郵便局を訪れた白川璃と出会う。",
+        "english": "Meet Ri Shirakawa, the quiet illustrator carrying her watercolor sketchbook."
+      },
+      "hidden": false,
+      "route": "ri"
+    },
+    {
+      "api_name": "ach_rain_shelter",
+      "display_name": {
+        "schinese": "檐下避雨的心跳",
+        "japanese": "軒下の雨宿り",
+        "english": "Heartbeats Beneath the Eaves"
+      },
+      "description": {
+        "schinese": "与夏音在骤雨屋檐下共饮温热茶饮，度过静谧的片刻。",
+        "japanese": "夕立の軒下で夏音と温かいお茶を分け合う。",
+        "english": "Share shelter and warm tea with Xiayin during a sudden summer shower."
+      },
+      "hidden": false,
+      "route": "xiayin"
+    },
+    {
+      "api_name": "ach_coastal_wind",
+      "display_name": {
+        "schinese": "追逐海岸线的风",
+        "japanese": "海沿いの風に吹かれて",
+        "english": "Chasing the Coastal Wind"
+      },
+      "description": {
+        "schinese": "沿着盛夏的蔚蓝海岸线，与夏音一同骑车迎向海风。",
+        "japanese": "真夏の海岸線を、夏音と一緒に自転車で駆け抜ける。",
+        "english": "Ride along the sparkling summer shoreline into the sea breeze with Xiayin."
+      },
+      "hidden": false,
+      "route": "xiayin"
+    },
+    {
+      "api_name": "ach_xiayin_true",
+      "display_name": {
+        "schinese": "日落灯塔的誓约",
+        "japanese": "灯台の誓い · 夏音編",
+        "english": "Vow at the Sunset Lighthouse"
+      },
+      "description": {
+        "schinese": "达成林夏音线真结局，将迟到十年的信亲手交给她。",
+        "japanese": "林夏音トゥルーエンドを達成し、十年越しの手紙を届ける。",
+        "english": "Reach Xiayin's True Ending and deliver the letter ten years in waiting."
+      },
+      "hidden": false,
+      "route": "xiayin"
+    },
+    {
+      "api_name": "ach_afternoon_nap",
+      "display_name": {
+        "schinese": "窗边的蓝调午后",
+        "japanese": "窓辺のスケッチブック",
+        "english": "Afternoon Sketch by the Window"
+      },
+      "description": {
+        "schinese": "在阳光斜照的午后，陪伴璃完成关于潮见町的素描。",
+        "japanese": "陽光の差し込む午後、璃が潮見町のスケッチを描く時間に寄り添う。",
+        "english": "Spend a tranquil sunlit afternoon keeping Ri company as she sketches Shiomi."
+      },
+      "hidden": false,
+      "route": "ri"
+    },
+    {
+      "api_name": "ach_lantern_pinky",
+      "display_name": {
+        "schinese": "花火下的小指",
+        "japanese": "花火と指切り",
+        "english": "Pinky Promise Beneath the Fireworks"
+      },
+      "description": {
+        "schinese": "在潮见海港的夏夜灯会上，与璃勾起小指许下约定。",
+        "japanese": "潮見港の灯籠祭りで、璃と指切りをして約束を交わす。",
+        "english": "Link pinkies with Ri beneath the glowing lanterns of the harbor festival."
+      },
+      "hidden": false,
+      "route": "ri"
+    },
+    {
+      "api_name": "ach_ri_true",
+      "display_name": {
+        "schinese": "英仙座流星之诺",
+        "japanese": "流星群の約束 · 璃編",
+        "english": "Promise Under the Perseids"
+      },
+      "description": {
+        "schinese": "达成白川璃线真结局，在流星雨下守候彼此的明天。",
+        "japanese": "白川璃トゥルーエンドを達成し、流星群の下で未来を誓う。",
+        "english": "Reach Ri's True Ending beneath the Perseid meteor shower."
+      },
+      "hidden": false,
+      "route": "ri"
+    },
+    {
+      "api_name": "ach_normal_end",
+      "display_name": {
+        "schinese": "致明年的夏天",
+        "japanese": "来年の夏へ",
+        "english": "To Next Year's Summer"
+      },
+      "description": {
+        "schinese": "达成普通结局，把未竟的念想留给下一年的潮声。",
+        "japanese": "ノーマルエンドを達成し、想いを来年の潮騒へと託す。",
+        "english": "Reach the Normal Ending and entrust unspoken wishes to the coming summer."
+      },
+      "hidden": false,
+      "route": "normal"
+    },
+    {
+      "api_name": "ach_true_epilogue",
+      "display_name": {
+        "schinese": "一年后的星轨邮局",
+        "japanese": "一年後の星軌郵便局",
+        "english": "Starlight Post Office, One Year Later"
+      },
+      "description": {
+        "schinese": "解锁并通关隐藏终章，见证众人重聚的圆满盛夏。",
+        "japanese": "隠し終章を解放してクリアし、みんなの再会を見届ける。",
+        "english": "Unlock and complete the secret epilogue one summer later."
+      },
+      "hidden": true,
+      "route": "true"
+    },
+    {
+      "api_name": "ach_collector",
+      "display_name": {
+        "schinese": "邮戳与星光收藏家",
+        "japanese": "思い出の郵便局長",
+        "english": "Keeper of Stamps and Starlight"
+      },
+      "description": {
+        "schinese": "点亮画廊中全部 7 张珍藏事件 CG。",
+        "japanese": "ギャラリーの全7枚のイベントCGを解放する。",
+        "english": "Unlock all 7 Event CGs in the Memory Gallery."
+      },
+      "hidden": false,
+      "route": "meta"
+    }
+  ]
+}

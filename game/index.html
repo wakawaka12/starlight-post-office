@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="《夏末的星轨邮局》— 100%纯爱治愈系海岸视觉小说，全女主日语配音。" />
+  <title>夏末的星轨邮局 — Starlight Post Office at Summer's End</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1626'/%3E%3Cpath d='M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z' fill='%23D4AF6A'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/engine.css" />
+  <link rel="stylesheet" href="css/menus.css" />
+</head>
+<body>
+  <main id="viewport-shell" class="viewport-shell">
+    <div id="vn-stage" class="vn-stage" role="application" aria-label="夏末的星轨邮局">
+
+      <!-- Shared Ambient Particle Canvas -->
+      <canvas id="particle-canvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+      <!-- Subtle Stationery Grain & Coastal Vignette -->
+      <div class="stage-vignette" aria-hidden="true"></div>
+
+      <!-- 1. Boot Splash Screen (2.2s, click/key skips) -->
+      <section id="screen-splash" class="screen screen-splash is-active" aria-label="工作室片头">
+        <div class="splash-emblem">
+          <svg class="splash-arc" viewBox="0 0 220 72" width="220" height="72" aria-hidden="true">
+            <defs>
+              <linearGradient id="starArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0" />
+                <stop offset="55%" stop-color="#D4AF6A" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#F8F3E8" stop-opacity="1" />
+              </linearGradient>
+            </defs>
+            <path d="M18 58 Q110 8 198 22" fill="none" stroke="url(#starArcGrad)" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="198" cy="22" r="2.8" fill="#F8F3E8" />
+            <path d="M198 11 L199.6 20.4 L209 22 L199.6 23.6 L198 33 L196.4 23.6 L187 22 L196.4 20.4 Z" fill="#F8F3E8" opacity="0.9" />
+          </svg>
+          <div class="splash-studio-zh">星轨工作室</div>
+          <div class="splash-studio-en">STARLIGHT STUDIO</div>
+          <div class="splash-note">本作品含全女主日语配音 · 建议佩戴耳机体验</div>
+        </div>
+      </section>
+
+      <!-- 2. Editorial Animated Title Screen -->
+      <section id="screen-title" class="screen screen-title" aria-label="主标题画面">
+        <div class="title-bg-wrap">
+          <img id="title-kv-img" class="title-kv-img" alt="夏末的星轨邮局 主视觉" />
+          <div class="title-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="title-content">
+          <header class="title-lockup">
+            <div class="postmark-seal" aria-hidden="true">
+              <span>潮見町郵便局</span>
+              <span class="seal-dot"></span>
+              <span>2026.08.21</span>
+            </div>
+            <div class="title-jp-overline">夏終わりの星軌郵便局</div>
+            <h1 class="title-main">夏末的<br />星轨邮局</h1>
+            <div class="title-hairline" aria-hidden="true"></div>
+            <p class="title-sub">十年後の君へ — Starlight Post Office at Summer's End</p>
+          </header>
+
+          <nav class="title-menu" aria-label="主菜单">
+            <button type="button" id="btn-title-new" class="title-menu-btn is-primary">
+              <span class="tmb-diamond">◇</span><span>新的开始</span><span class="tmb-en">New Game</span>
+            </button>
+            <button type="button" id="btn-title-continue" class="title-menu-btn is-hidden">
+              <span class="tmb-diamond">◇</span><span>继续旅程</span><span class="tmb-en">Continue</span>
+            </button>
+            <button type="button" id="btn-title-secret" class="title-menu-btn is-secret is-hidden">
+              <span class="tmb-diamond">☆</span><span>隐藏终章 · 一年后的星轨邮局</span><span class="tmb-en">True Epilogue</span>
+            </button>
+            <button type="button" id="btn-title-load" class="title-menu-btn">
+              <span class="tmb-diamond">◇</span><span>读取存档</span><span class="tmb-en">Load</span>
+            </button>
+            <button type="button" id="btn-title-gallery" class="title-menu-btn">
+              <span class="tmb-diamond">◇</span><span>画廊与档案</span><span class="tmb-en">Gallery &amp; Archive</span>
+            </button>
+            <button type="button" id="btn-title-music" class="title-menu-btn">
+              <span class="tmb-diamond">◇</span><span>音乐鉴赏室</span><span class="tmb-en">Music Room</span>
+            </button>
+            <button type="button" id="btn-title-ach" class="title-menu-btn">
+              <span class="tmb-diamond">◇</span><span>成就殿堂</span><span class="tmb-en">Achievements</span>
+            </button>
+            <button type="button" id="btn-title-flow" class="title-menu-btn">
+              <span class="tmb-diamond">◇</span><span>章节流程</span><span class="tmb-en">Flowchart</span>
+            </button>
+            <button type="button" id="btn-title-settings" class="title-menu-btn">
+              <span class="tmb-diamond">◇</span><span>系统设置</span><span class="tmb-en">Settings</span>
+            </button>
+          </nav>
+
+          <footer class="title-footer">
+            <span class="pure-love-stamp">PURE LOVE · 零NTR · 全女主日语配音</span>
+            <span id="title-meta-stats" class="title-meta-stats">CG 0/7 · 成就 0/12 · 结局 0/4</span>
+            <span class="title-ver">Ver 1.0.0</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 3. Gameplay Stage -->
+      <section id="screen-game" class="screen screen-game" aria-label="剧情舞台">
+        <div id="bg-layer-0" class="bg-layer"></div>
+        <div id="bg-layer-1" class="bg-layer"></div>
+        <div id="sprite-layer" class="sprite-layer"></div>
+        <div id="cg-layer" class="cg-layer"></div>
+        <div id="stage-click-catcher" class="stage-click-catcher" aria-label="点击继续对白"></div>
+        <div id="fx-overlay" class="fx-overlay" aria-hidden="true"></div>
+
+        <!-- Top-Left Chapter & Date Pill -->
+        <aside id="chapter-pill" class="chapter-pill is-empty" aria-live="polite">
+          <span id="chapter-pill-date" class="cp-date"></span>
+          <span class="cp-sep" aria-hidden="true">·</span>
+          <span id="chapter-pill-title" class="cp-title"></span>
+        </aside>
+
+        <!-- Affection Shimmer Badge Pool -->
+        <div id="affection-layer" class="affection-layer" aria-hidden="true"></div>
+
+        <!-- Chapter Intertitle Card -->
+        <div id="chapter-card" class="chapter-card" role="status">
+          <div class="cc-frame">
+            <div id="chapter-card-date" class="cc-date"></div>
+            <div class="cc-ornament" aria-hidden="true"></div>
+            <div id="chapter-card-title" class="cc-title"></div>
+            <div id="chapter-card-subtitle" class="cc-subtitle"></div>
+          </div>
+        </div>
+
+        <!-- Choice Overlay -->
+        <div id="choice-layer" class="choice-layer" role="dialog" aria-label="剧情分支选项">
+          <div id="choice-prompt" class="choice-prompt"></div>
+          <div id="choice-list" class="choice-list"></div>
+        </div>
+
+        <!-- Bottom Dialogue HUD -->
+        <div id="hud-layer" class="hud-layer">
+          <div id="dialogue-wrap" class="dialogue-wrap">
+            <div id="dialogue-box" class="dialogue-box is-narration">
+              <div class="db-corner db-tl" aria-hidden="true"></div>
+              <div class="db-corner db-tr" aria-hidden="true"></div>
+              <div class="db-corner db-bl" aria-hidden="true"></div>
+              <div class="db-corner db-br" aria-hidden="true"></div>
+
+              <div class="db-header-row">
+                <div id="speaker-plate" class="speaker-plate is-hidden">
+                  <span class="sp-mark" aria-hidden="true"></span>
+                  <span id="speaker-name" class="sp-name"></span>
+                  <span id="voice-wave" class="voice-wave" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                </div>
+                <button type="button" id="btn-voice-replay" class="voice-replay-btn is-hidden" title="重听当前日语配音 (V)">
+                  <span>🔊</span><span>重听</span>
+                </button>
+              </div>
+
+              <div class="db-text-area">
+                <p id="dialogue-text" class="dialogue-text"></p>
+                <p id="dialogue-jp" class="dialogue-jp is-hidden"></p>
+              </div>
+
+              <div id="next-caret" class="next-caret" aria-hidden="true">
+                <span>▾</span>
+              </div>
+
+              <!-- Compact Quick Toolbar -->
+              <div class="quick-toolbar" role="toolbar" aria-label="快捷工具栏">
+                <button type="button" id="tb-voice" class="tb-btn is-disabled" title="重听语音 (V)">重听</button>
+                <button type="button" id="tb-backlog" class="tb-btn" title="剧情回顾 (L)">回顾</button>
+                <button type="button" id="tb-auto" class="tb-btn" title="自动播放 (A)">自动</button>
+                <button type="button" id="tb-skip" class="tb-btn" title="快进 (Ctrl)">快进</button>
+                <button type="button" id="tb-qsave" class="tb-btn" title="快速存档 (F5)">快存</button>
+                <button type="button" id="tb-qload" class="tb-btn" title="快速读档 (F9)">快读</button>
+                <button type="button" id="tb-save" class="tb-btn" title="存档">存档</button>
+                <button type="button" id="tb-load" class="tb-btn" title="读档">读档</button>
+                <button type="button" id="tb-hide" class="tb-btn" title="隐藏界面 (H)">隐藏</button>
+                <button type="button" id="tb-settings" class="tb-btn" title="系统设置">设置</button>
+                <button type="button" id="tb-title" class="tb-btn tb-dim" title="返回标题">标题</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Cinema Credits Roll -->
+      <section id="screen-credits" class="screen screen-credits" aria-label="制作人员名单">
+        <div class="credits-mask">
+          <div id="credits-track" class="credits-track"></div>
+        </div>
+        <div class="credits-skip-hint">点击或按任意键跳过片尾字幕</div>
+      </section>
+
+      <!-- 5. Ending Summary Card -->
+      <section id="screen-ending" class="screen screen-ending" aria-label="结局总结">
+        <div id="ending-summary-card" class="ending-summary-card">
+          <div class="end-overline">FIN · 潮見町の記憶</div>
+          <h2 id="ending-title" class="end-title"></h2>
+          <div id="ending-subtitle" class="end-subtitle"></div>
+          <div class="end-hairline" aria-hidden="true"></div>
+          <div id="ending-meta" class="end-meta"></div>
+          <div id="ending-secret-notice" class="end-secret-notice is-hidden">
+            ☆ 双女主真结局已达成！隐藏终章《一年后的星轨邮局》现已解锁！
+          </div>
+          <div class="end-actions">
+            <button type="button" id="btn-ending-secret" class="primary-gold-btn is-hidden">立即前往隐藏终章</button>
+            <button type="button" id="btn-ending-flow" class="ghost-btn">查看章节流程</button>
+            <button type="button" id="btn-ending-title" class="ghost-btn">返回标题画面</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shared Toast & Achievement Notifications -->
+      <div id="notice-toast" class="notice-toast" role="status" aria-live="polite"></div>
+      <div id="achievement-toast" class="achievement-toast" role="alert" aria-live="assertive"></div>
+
+      <!-- Generic Twilight Glass Modal Shell -->
+      <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="modal-card" class="modal-card">
+          <header class="modal-header">
+            <div class="modal-heading-group">
+              <h2 id="modal-title" class="modal-title"></h2>
+              <div id="modal-subtitle" class="modal-subtitle"></div>
+            </div>
+            <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="关闭窗口">×</button>
+          </header>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
+
+      <!-- CG Fullscreen Lightbox -->
+      <div id="cg-lightbox" class="cg-lightbox" role="dialog" aria-modal="true" aria-label="CG 大图赏析">
+        <img id="lightbox-img" class="lightbox-img" alt="珍藏 CG" />
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="退出大图">×</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="上一张">‹</button>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="下一张">›</button>
+        <div class="lightbox-caption-bar">
+          <div>
+            <div class="lb-title-row">
+              <strong id="lightbox-title"></strong>
+              <span id="lightbox-jp"></span>
+            </div>
+            <p id="lightbox-caption"></p>
+          </div>
+          <span id="lightbox-counter" class="lb-counter"></span>
+        </div>
+      </div>
+
+      <!-- Custom Confirm Dialog -->
+      <div id="confirm-backdrop" class="confirm-backdrop" role="alertdialog" aria-modal="true">
+        <div class="confirm-card">
+          <p id="confirm-message" class="confirm-message"></p>
+          <div class="confirm-actions">
+            <button type="button" id="confirm-cancel" class="ghost-btn">取消</button>
+            <button type="button" id="confirm-ok" class="primary-gold-btn">确定</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+{
+  "project": "夏末的星轨邮局 (Starlight Post Office at Summer's End)",
+  "style_prefix": "Commercial Japanese visual novel anime illustration inspired by Makoto Shinkai and Key Summer Pockets, crisp refined linework, luminous soft cel-shading, breathtaking atmospheric lighting, rich detail, NO text, NO kanji, NO letters, NO readable signage, NO watermarks, NO speech bubbles.",
+  "jobs": [
+    {
+      "id": "bg_post_office_int_day",
+      "priority": 0,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [],
+      "output_rel": "game/assets/bg/bg_post_office_int_day.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Cozy nostalgic wooden Japanese hillside coastal post office interior in bright late-summer morning. Left side: wide open white-mullioned lattice window with softly billowing sheer cream curtains looking out onto sparkling turquoise ocean, coastal road, and huge white cumulonimbus clouds in a clear blue sky; warm wooden waiting bench beneath the window and round vintage wall clock beside it. Back wall: floor-to-ceiling aged warm cedar mail pigeonholes filled neatly with twine-tied cream letter bundles. Right side: solid worn timber service counter holding a vintage brass balance scale, glass inkwell with dip pen, small ceramic vase of purple lavender, stacked envelopes, and a classic green-free brass banker desk lamp (switched OFF in morning). Golden diagonal morning sunlight streams across the slatted plank floor with tiny dust motes. Wide establishing visual novel background shot, keep lower 26% visually calm for dialogue HUD. NO people, NO characters, NO text, NO kanji, NO readable clock numbers or signs, NO watermarks."
+    },
+    {
+      "id": "ri_normal",
+      "priority": 0,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [],
+      "output_rel": "game/assets/sprites/ri_normal.png",
+      "prompt": "Character standing sprite portrait for a pure-love Japanese visual novel, centered knees-up front-facing serene pose with hands gracefully folded gently in front of her pleated skirt. 18-year-old Japanese girl Shirakawa Ri (白川璃): silky long straight midnight-indigo hair gently fading toward silver-blue at the tips, pinned on the left side with a delicate silver crescent-moon hairpin, luminous starry sapphire-violet eyes (#6B8FD4), calm tender slight smile, wearing an ivory short-sleeve sailor-collar summer blouse with a neat navy ribbon tie, a navy pleated skirt, and a soft translucent pale lavender chiffon scarf draped loosely around her neck with gently trailing ends. Place on a COMPLETELY FLAT UNIFORM SOLID PURE BRIGHT GREEN (#00FF00) chroma-key background with ZERO gradients, ZERO shadows, ZERO floor, ZERO props behind her. Strictly NO green anywhere on character, eyes, scarf, hair, or outfit."
+    },
+    {
+      "id": "xiayin_normal",
+      "priority": 0,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [],
+      "output_rel": "game/assets/sprites/xiayin_normal.png",
+      "prompt": "Character standing sprite portrait for a pure-love Japanese visual novel, centered knees-up front-facing three-quarter subtle pose with relaxed gentle arms holding the leather strap lightly. 18-year-old Japanese girl Hayashi Xiayin (林夏音): warm chestnut-honey hair styled in a single loose side-braid draped over her left shoulder tied with a bright coral-red ribbon clip (#E87A5D), soft sun-kissed bangs, warm sparkling amber-gold eyes, gentle sunny welcoming slight closed-mouth smile, wearing a simple sleeveless cream linen summer sundress beneath a sky-blue cropped knit cardigan (sleeves pushed slightly up) and a vintage brown leather postal crossbody satchel resting at her hip. Place on a COMPLETELY FLAT UNIFORM SOLID PURE BRIGHT GREEN (#00FF00) chroma-key background with ZERO gradients, ZERO shadows, ZERO floor, ZERO props behind her. Strictly NO green anywhere on character, ribbon, eyes, clothing, or bag."
+    },
+    {
+      "id": "key_visual_title",
+      "priority": 1,
+      "category": "key_visual",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "xiayin_normal_raw.png",
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/key_visual_title.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Key visual title illustration for a pure-love Japanese coastal visual novel. Place the two heroines from the reference images harmoniously on the RIGHT half of the composition, standing side-by-side by a weathered cream-and-slate wooden hillside post office railing overlooking a sparkling turquoise ocean and towering summer cumulonimbus clouds: the warm chestnut side-braid girl with coral-red ribbon, cream sundress, sky-blue cardigan and brown leather mail satchel smiling brightly toward the viewer; beside her the serene midnight-indigo long-haired girl with silver crescent-moon hairpin, ivory sailor blouse, navy pleated skirt and pale lavender scarf holding a sketchbook with a gentle soft smile. Soft golden sunlit breeze blows a few delicate cream envelopes and tiny white petals across the sky. Keep the LEFT third of the composition airy and open (luminous sky, distant ocean, soft sunlit clouds) to leave clean breathing room for title typography. No text, no watermark."
+    },
+    {
+      "id": "cg_ri_fireworks",
+      "priority": 2,
+      "category": "cg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/cg_ri_fireworks.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Romantic visual novel event CG. Keep exact character design from the reference image: silky midnight-indigo long straight hair with silver crescent-moon hairpin, sapphire-violet eyes, ivory sailor-collar blouse, navy skirt, pale lavender scarf. Standing quietly at a wooden seaside harbor pier during a warm Japanese summer lantern festival at night, glowing amber paper lanterns and vibrant blossoming golden-and-coral fireworks reflected across the dark bay behind her. Close intimate composition as she timidly extends her delicate pinky finger toward the viewer making a sincere promise, cheeks tinted softly pink from fireworks light, starry luminous eyes, warm cinematic bokeh. No text, no watermark."
+    },
+    {
+      "id": "cg_ri_meteors",
+      "priority": 2,
+      "category": "cg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/cg_ri_meteors.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Emotional climax visual novel event CG. Keep exact character design from the reference image: silky midnight-indigo to silver-blue long straight hair with silver crescent-moon hairpin, sapphire-violet starry eyes, ivory sailor-collar blouse, navy pleated skirt, pale lavender ribbon scarf. On a quiet grassy hilltop beside a small vintage white-domed observatory overlooking faint distant harbor lights beneath a breathtaking deep-indigo Milky Way night sky filled with radiant Perseid shooting star streaks, she rests gently near the viewer looking up and slightly back with misty happy glistening eyes, soft rosy blush, and a tender loving smile, bathed in cool sapphire-silver starlight rim lighting and warm distant glow. Pure-love poetic climax, cinematic bokeh. No text, no watermark."
+    },
+    {
+      "id": "cg_ri_sketch",
+      "priority": 2,
+      "category": "cg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/cg_ri_sketch.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Serene tender visual novel event CG. Keep exact character design from the reference image: silky midnight-indigo long straight hair with silver crescent-moon hairpin, ivory sailor-collar blouse, pale lavender scarf. Inside a cozy sunlit wooden seaside post office by an open lattice window overlooking sparkling blue ocean, afternoon golden sunlight beams and floating dust motes drift across her. She is peacefully dozing with her head resting gently on folded arms atop an open watercolor sketchbook painted with blue night skies and crescent stars, a light neutral summer overshirt thoughtfully draped over her shoulders, serene relaxed tiny smile. Gentle nostalgic warmth, soft depth of field. No text, no watermark."
+    },
+    {
+      "id": "cg_true_epilogue",
+      "priority": 2,
+      "category": "cg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "xiayin_normal_raw.png",
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/cg_true_epilogue.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Celebratory pure-love true epilogue event CG. Include BOTH heroines from the reference images faithfully inside the warmly renovated wooden hillside Starlight Post Office at luminous twilight one year later: the chestnut side-braid girl in cream sundress and sky-blue cardigan happily hanging warm golden paper lanterns beside the counter filled with fresh lemon bread; the midnight-indigo long-haired girl with crescent-moon hairpin in ivory sailor blouse and lavender scarf smiling tenderly beside a framed watercolor painting of the Perseid meteor shower mounted on the wood wall. Tall pigeonholes glow softly with fresh wax-sealed letters, golden fireflies and warm sunset-twilight radiance drift outside the open sea-view window, pure joyful warmth. No text, no watermark."
+    },
+    {
+      "id": "cg_xiayin_bike",
+      "priority": 2,
+      "category": "cg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "xiayin_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/cg_xiayin_bike.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Joyful visual novel event CG. Keep exact character design from the reference image: chestnut-honey side-braid with coral-red ribbon, amber-gold eyes, cream sundress, sky-blue cardigan, brown leather mail satchel overflowing slightly with twine-tied envelopes. Pausing with a classic vintage cream-and-coral coastal bicycle along a winding cliffside seaside road with white guardrail above glittering emerald-blue summer ocean and huge sunlit cumulonimbus clouds. She turns back over her shoulder laughing brightly with radiant wind-swept hair, dappled late-afternoon golden sun flare, bright pure-love summer energy, painterly anime clouds. No text, no watermark."
+    },
+    {
+      "id": "cg_xiayin_confession",
+      "priority": 2,
+      "category": "cg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "xiayin_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/cg_xiayin_confession.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Emotional climax visual novel event CG. Keep exact character design from the reference image: chestnut-honey side-braid hair with coral-red ribbon clip, warm amber-gold eyes, cream linen sundress, sky-blue cropped cardigan, brown leather satchel. At a romantic hilltop overlook beside a white coastal lighthouse at blazing golden-apricot and rose-gold sunset over a shimmering calm bay, she faces the viewer closely with glistening joyful happy tears, deep rosy blush, and a radiant heartfelt smile while holding out a cream envelope sealed with red wax toward the viewer using both hands. Dramatic volumetric sunset god-rays, fluttering hair strands and glowing amber petals, cinematic shallow depth of field, unforgettable pure-love confession moment. No text, no watermark."
+    },
+    {
+      "id": "cg_xiayin_rain",
+      "priority": 2,
+      "category": "cg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "xiayin_normal_raw.png"
+      ],
+      "output_rel": "game/assets/cg/cg_xiayin_rain.jpg",
+      "jpeg_quality": 92,
+      "prompt": "Intimate tender visual novel event CG. Keep exact character design from the reference image: chestnut-honey side-braid with coral-red ribbon, amber-gold eyes, cream linen sundress, sky-blue cardigan. Sheltering closely under the wide wooden eaves of a nostalgic coastal post office during a sparkling warm late-summer rain shower at dusk; soft diagonal rain streaks fall outside against lush misty greenery, while warm amber doorway light illuminates her side. A fluffy folded white cotton towel rests gently over her shoulders and she holds a condensation-beaded glass bottle of iced lemon soda close to her chest, gazing up shyly with rosy blush and tender vulnerable eyes. No text, no watermark."
+    },
+    {
+      "id": "bg_bakery_cafe",
+      "priority": 3,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [],
+      "output_rel": "game/assets/bg/bg_bakery_cafe.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Sunlit cozy Japanese seaside wooden bakery cafe terrace looking out over a sparkling blue harbor, warm striped fabric awning, small wicker patio table with a tiny glass vase of white flowers and two untouched glistening glasses of iced lemon soda, golden wooden doorway and airy sunlit breeze. Wide VN background establishing shot. NO people, NO characters, NO readable menu text, NO kanji, NO watermarks."
+    },
+    {
+      "id": "bg_coastal_road_day",
+      "priority": 3,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [],
+      "output_rel": "game/assets/bg/bg_coastal_road_day.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Scenic winding Japanese seaside hillside road with crisp white guardrail along a sunlit cliff overlooking sparkling emerald-cerulean ocean, vintage wooden utility poles curving gently toward the horizon, vibrant blue summer sky with towering white cumulonimbus clouds, wild white daisies and lush grass along the road edge, bright coastal shimmer. Wide VN background establishing shot. NO people, NO cars, NO characters, NO text, NO watermarks."
+    },
+    {
+      "id": "bg_harbor_festival_night",
+      "priority": 3,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [],
+      "output_rel": "game/assets/bg/bg_harbor_festival_night.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Magical serene Japanese coastal harbor summer festival stone pier promenade at night, completely empty of crowds, warm glowing round paper lanterns strung gently overhead reflecting shimmering gold onto calm dark harbor water, vibrant blossoming distant summer fireworks rising cleanly above the sea horizon, rustic wooden bollards and soft atmospheric night glow. Wide VN background establishing shot. NO people, NO characters, NO text, NO kanji, NO watermarks."
+    },
+    {
+      "id": "bg_observatory_night",
+      "priority": 3,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [],
+      "output_rel": "game/assets/bg/bg_observatory_night.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Quiet Japanese hilltop vintage white-domed astronomical observatory at night overlooking a distant sleepy coastal bay with tiny warm golden town lights below, vast awe-inspiring deep sapphire-indigo starry sky packed with luminous Milky Way dust and subtle Perseid shooting star streaks, swaying summer hill grass and rustic wooden fence in foreground. Wide VN background establishing shot. NO people, NO characters, NO text, NO watermarks."
+    },
+    {
+      "id": "bg_post_office_ext_day",
+      "priority": 3,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [],
+      "output_rel": "game/assets/bg/bg_post_office_ext_day.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Charming nostalgic wooden Japanese hillside coastal post office exterior in bright late-summer morning, weathered cream and slate-blue clapboard siding, classic warm roof, vintage brass mailbox post beside a low stone gate, golden blooming sunflowers lining weathered stone steps, lush pines framing a sparkling turquoise ocean bay far below, towering white cumulonimbus clouds in a vivid cerulean sky, dappled sunlight. Wide establishing VN background shot. NO people, NO characters, NO text, NO kanji, NO readable signs, NO watermarks."
+    },
+    {
+      "id": "bg_post_office_int_evening",
+      "priority": 3,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [
+        "bg_post_office_int_day_raw.png"
+      ],
+      "output_rel": "game/assets/bg/bg_post_office_int_evening.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Keep the EXACT same interior room layout, wooden pigeonholes, counter desk, brass balance scale, lavender vase, inkwell, wall clock, bench, open lattice window, and sea view as the reference image. Transform the lighting from bright morning into deep glowing golden-amber late-summer sunset: dramatic apricot-coral and rose-gold sky and glistening ocean outside the window, long diagonal warm orange sunbeams stretching across the slatted wooden floor, and the brass desk lamp on the right counter switched ON casting a cozy luminous golden halo across the desk and letter bundles. Rich warm twilight shadows in the ceiling corners. NO people, NO text, NO watermark."
+    },
+    {
+      "id": "bg_seaside_sunset",
+      "priority": 3,
+      "category": "bg",
+      "aspect_ratio": "16:9",
+      "refs": [],
+      "output_rel": "game/assets/bg/bg_seaside_sunset.jpg",
+      "jpeg_quality": 90,
+      "prompt": "Romantic elevated Japanese coastal cliff overlook near a classic white seaside lighthouse at breathtaking golden-apricot sunset, calm sparkling bay reflecting rose-gold and amber clouds, gentle silhouette of weathered wooden railing and stone bench in the foreground, swaying coastal grass, glowing horizon. Wide VN background establishing shot. NO people, NO characters, NO text, NO watermarks."
+    },
+    {
+      "id": "ri_happy",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/ri_happy.png",
+      "prompt": "Keep the EXACT same character design, silky midnight-indigo long straight hair with silver crescent-moon hairpin, sapphire-violet eyes, ivory sailor-collar blouse, navy pleated skirt, pale lavender ribbon scarf, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: rare luminous heartfelt gentle smile, softly curved warm sapphire-violet eyes, delicate serene happiness. Strictly NO green anywhere on character."
+    },
+    {
+      "id": "ri_sad",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/ri_sad.png",
+      "prompt": "Keep the EXACT same character design, silky midnight-indigo long straight hair with silver crescent-moon hairpin, sapphire-violet eyes, ivory sailor-collar blouse, navy pleated skirt, pale lavender ribbon scarf, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: quiet poignant longing expression, slightly knitted delicate brows, misty glossy sapphire-violet eyes with a subtle sheen of emotion, softly pressed lips. Strictly NO green anywhere on character."
+    },
+    {
+      "id": "ri_shy",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/ri_shy.png",
+      "prompt": "Keep the EXACT same character design, silky midnight-indigo long straight hair with silver crescent-moon hairpin, sapphire-violet eyes, ivory sailor-collar blouse, navy pleated skirt, pale lavender ribbon scarf, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: delicate bashful shy expression, soft rosy pink blush across cheeks, slightly downcast luminous eyes, dainty flustered tiny mouth. Strictly NO green anywhere on character."
+    },
+    {
+      "id": "ri_surprised",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "ri_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/ri_surprised.png",
+      "prompt": "Keep the EXACT same character design, silky midnight-indigo long straight hair with silver crescent-moon hairpin, sapphire-violet eyes, ivory sailor-collar blouse, navy pleated skirt, pale lavender ribbon scarf, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: composed cute surprised expression, slightly widened starry sapphire eyes, delicately raised brows, small softly parted lips. Strictly NO green anywhere on character."
+    },
+    {
+      "id": "xiayin_happy",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "xiayin_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/xiayin_happy.png",
+      "prompt": "Keep the EXACT same character design, chestnut side-braid with coral-red ribbon clip, amber eyes, cream sundress, sky-blue cardigan, brown leather satchel, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: radiant bright joyful open-mouthed smile, happily curved smiling amber eyes, warm sunny cheerful glow, slight soft rosy cheeks. Strictly NO green anywhere on character."
+    },
+    {
+      "id": "xiayin_sad",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "xiayin_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/xiayin_sad.png",
+      "prompt": "Keep the EXACT same character design, chestnut side-braid with coral-red ribbon clip, amber eyes, cream sundress, sky-blue cardigan, brown leather satchel, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: gentle bittersweet wistful expression, softly furrowed inner eyebrows, glossy misty amber eyes with delicate emotional warmth, small softly downturned lips. Strictly NO green anywhere on character."
+    },
+    {
+      "id": "xiayin_shy",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "xiayin_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/xiayin_shy.png",
+      "prompt": "Keep the EXACT same character design, chestnut side-braid with coral-red ribbon clip, amber eyes, cream sundress, sky-blue cardigan, brown leather satchel, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: sweet embarrassed flustered bashful expression, rich rosy pink blush across cheeks with delicate anime blush lines, eyes glancing shyly slightly aside, cute tiny nervous smile. Strictly NO green anywhere on character."
+    },
+    {
+      "id": "xiayin_surprised",
+      "priority": 4,
+      "category": "sprites",
+      "aspect_ratio": "3:4",
+      "refs": [
+        "xiayin_normal_raw.png"
+      ],
+      "output_rel": "game/assets/sprites/xiayin_surprised.png",
+      "prompt": "Keep the EXACT same character design, chestnut side-braid with coral-red ribbon clip, amber eyes, cream sundress, sky-blue cardigan, brown leather satchel, body pose, scale, camera framing, and completely flat uniform solid pure bright green (#00FF00) chroma-key background with zero shadows or gradients. Change ONLY the facial expression: cute surprised expression with wide sparkling amber eyes, gently raised eyebrows, small parted 'o' shaped mouth. Strictly NO green anywhere on character."
+    }
+  ]
+}
