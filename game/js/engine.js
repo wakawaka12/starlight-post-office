@@ -7,6 +7,7 @@
 import {
   BACKGROUNDS,
   CHAPTERS,
+  CUTSCENE_VIDEOS,
   ENDINGS,
   GAME_META,
   getBackground,
@@ -87,6 +88,9 @@ export class VNEngine {
     this.typeTimer = null;
     this.autoTimer = null;
     this.skipTimer = null;
+    this.chapterPrepTimer = null;
+    this.chapterExitTimer = null;
+    this.chapterPrepDone = false;
     this.lineToken = 0;
     this.currentFullText = '';
     this.currentTypedLen = 0;
@@ -262,6 +266,7 @@ export class VNEngine {
     clearTimeout(this.skipTimer);
     if (!this._isSkipping() || this.state.mode !== 'game') return;
     if (this.isChapterCardActive) {
+      this._prepareSceneBehindChapterCard();
       this.ui.hideChapterCard();
       this.isChapterCardActive = false;
       this.step();
@@ -501,9 +506,11 @@ export class VNEngine {
       return;
     }
     if (this.isChapterCardActive) {
-      this.isChapterCardActive = false;
-      this.ui.hideChapterCard();
-      this.step();
+      // 淡入保护期：避免连点对话框时瞬间误跳过章节过场插画
+      if (performance.now() - (this.ui.chapterCardShownAt || 0) < 550) {
+        return;
+      }
+      this._finishChapterCardTransition();
       return;
     }
     if (this.isChoiceActive) return;
@@ -604,12 +611,15 @@ export class VNEngine {
           return false;
         }
         this.isChapterCardActive = true;
+        this.chapterPrepDone = false;
         this.ui.showChapterCard(info, () => {
-          if (this.isChapterCardActive) {
-            this.isChapterCardActive = false;
-            this.step();
-          }
+          this._finishChapterCardTransition();
         });
+        // 等待全屏明信片插画完全淡入遮盖画面后，在幕后悄然切换新章节背景与音乐
+        clearTimeout(this.chapterPrepTimer);
+        this.chapterPrepTimer = setTimeout(() => {
+          this._prepareSceneBehindChapterCard();
+        }, 620);
         return true;
       }
 
@@ -775,6 +785,19 @@ export class VNEngine {
       case 'ending': {
         this._execEnding(cmd);
         return true;
+      }
+
+      case 'video': {
+        // 清理残留立绘，避免影片衔接时闪烁；网页端未启用大体积过场视频时静默顺滑跳过
+        if (Object.keys(this.state.chars || {}).length > 0) {
+          this.state.chars = {};
+          this.ui.hideAllCharacters(this._isSkipping() ? 'none' : 'fade');
+        }
+        const videoDef = cmd.id ? CUTSCENE_VIDEOS[cmd.id] : null;
+        if (this._isSkipping() || !videoDef?.enabledInWeb) {
+          return false;
+        }
+        return false;
       }
 
       default:
@@ -1086,7 +1109,7 @@ export class VNEngine {
     this.state.mode = cmd.triggerCredits === false ? 'ending' : 'credits';
     this.particles.setPreset('stars');
     this.audio.stopAmbience(800);
-    this.audio.playBGM('bgm_memory_box', 1200);
+    this.audio.playBGM(cmd.triggerCredits === false ? 'bgm_memory_box' : 'bgm_ending_vocal', 1400);
 
     if (cmd.triggerCredits === false) {
       this.ui.showEndingSummary(endingInfo);
@@ -1098,10 +1121,52 @@ export class VNEngine {
     }
   }
 
+  _prepareSceneBehindChapterCard() {
+    if (!this.isChapterCardActive || this.chapterPrepDone) return;
+    this.chapterPrepDone = true;
+    clearTimeout(this.chapterPrepTimer);
+
+    // 清掉上一章残留立绘、CG 与对话文字
+    this.state.chars = {};
+    if (this.state.cg) {
+      this.state.cg = null;
+      this.ui.clearCG('none', 0);
+    }
+    this.ui.clearSpritesForTransition();
+
+    // 预执行紧跟在 chapter 后的纯场景布置指令，让新场景在幕后完成淡入就绪
+    if (this.state.inlineQueue) return;
+    const list = this.scripts[this.state.label];
+    if (!list) return;
+    const prepTypes = new Set(['bg', 'bgm', 'ambience', 'particles', 'char_hide', 'cg_clear']);
+    while (this.state.index < list.length) {
+      const nextCmd = list[this.state.index];
+      if (!nextCmd || !prepTypes.has(nextCmd.type)) break;
+      this.state.index += 1;
+      this._executeCommand(nextCmd, `${this.state.label}:${this.state.index - 1}`);
+    }
+  }
+
+  _finishChapterCardTransition() {
+    if (!this.isChapterCardActive) return;
+    this._prepareSceneBehindChapterCard();
+    this.isChapterCardActive = false;
+    this.ui.hideChapterCard();
+    clearTimeout(this.chapterExitTimer);
+    // 过场插画淡出大半后再展开新章节首句对白，衔接自然不抢戏
+    this.chapterExitTimer = setTimeout(() => {
+      if (this.state.mode === 'game' && !this.isChapterCardActive) {
+        this.step();
+      }
+    }, 320);
+  }
+
   _clearTimers() {
     clearTimeout(this.typeTimer);
     clearTimeout(this.autoTimer);
     clearTimeout(this.skipTimer);
+    clearTimeout(this.chapterPrepTimer);
+    clearTimeout(this.chapterExitTimer);
   }
 }
 

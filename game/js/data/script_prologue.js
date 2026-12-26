@@ -276,6 +276,40 @@ export const SCRIPT_PROLOGUE = {
       who: 'narrator',
       text: '八月已经悄悄走到了尾巴上。但属于潮见町和这座山坡的故事，仿佛才刚刚被揭开邮票背面的保护纸。',
     },
+    { type: 'bg', id: 'bg_post_office_ext_day', transition: 'dissolve', duration: 1100, filter: 'none' },
+    { type: 'particles', preset: 'sunmotes' },
+    {
+      type: 'say',
+      who: 'narrator',
+      text: '走出站前的小广场，沿着海岸线微微仰起头——越过被烈日晒得发白的防波堤和一丛丛向着大海盛开的向日葵，半山坡上那方熟悉的红褐色木造屋顶，正安静地映在澄澈得近乎透明的蓝天里。',
+    },
+    {
+      type: 'say',
+      who: 'narrator',
+      text: '滚烫的盛夏海风顺着坡道倾泻而下，轻轻吹起我的衬衫衣角。远处的浪涛声、树梢间此起彼伏的蝉鸣，还有记忆里那一串清脆的黄铜风铃声，仿佛在这一瞬间穿过整整十年的光阴重叠在了一起。',
+    },
+    {
+      type: 'say',
+      who: 'haru',
+      text: '“……我回来了，爷爷。还有，潮见町。”',
+    },
+    {
+      type: 'say',
+      who: 'narrator',
+      text: '我轻轻握紧左胸口袋里微微发烫的黄铜钥匙，深吸一口带着大海与阳光味道的空气，迈步踏上了通往山坡的石子路——在蝉鸣与海风交织的夏末午后，属于星轨邮局的十年之约，就此拉开序幕。',
+    },
+    { type: 'bgm', id: null, fade: 1200 },
+    { type: 'ambience', id: null, fade: 900 },
+    {
+      type: 'video',
+      id: 'op',
+      file: 'op.mp4',
+      title: 'Opening Theme · 夏終わりの星軌',
+      unlockBgm: {
+        file: '00_starlight_opening_theme.ogg',
+        title: '夏終わりの星軌 (Opening Theme)',
+      },
+    },
     {
       type: 'jump',
       label: 'ch1_arrival',

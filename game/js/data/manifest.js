@@ -26,6 +26,8 @@ export const KEY_VISUAL = {
   id: 'key_visual_title',
   src: 'assets/cg/key_visual_title.jpg',
   fallbackSrc: 'assets/cg/key_visual_title.png',
+  videoMp4Src: 'assets/video/key_visual_title_v3.mp4',
+  videoSrc: 'assets/video/key_visual_title.webm',
   title: '夏末的星轨邮局',
   jpTitle: '主视觉纪念画 · キービジュアル',
   route: 'title',
@@ -55,6 +57,10 @@ export const CHARACTERS = {
       { id: 'shy', label: '害羞' },
       { id: 'surprised', label: '惊讶' },
       { id: 'sad', label: '低落' },
+      { id: 'yukata_normal', label: '浴衣·平静' },
+      { id: 'yukata_happy', label: '浴衣·欢笑' },
+      { id: 'yukata_shy', label: '浴衣·害羞' },
+      { id: 'yukata_surprised', label: '浴衣·惊讶' },
     ],
     sprites: {
       normal: 'assets/sprites/xiayin_normal.png',
@@ -62,6 +68,10 @@ export const CHARACTERS = {
       shy: 'assets/sprites/xiayin_shy.png',
       surprised: 'assets/sprites/xiayin_surprised.png',
       sad: 'assets/sprites/xiayin_sad.png',
+      yukata_normal: 'assets/sprites/xiayin_yukata_normal.png',
+      yukata_happy: 'assets/sprites/xiayin_yukata_happy.png',
+      yukata_shy: 'assets/sprites/xiayin_yukata_shy.png',
+      yukata_surprised: 'assets/sprites/xiayin_yukata_surprised.png',
     },
   },
   ri: {
@@ -86,6 +96,11 @@ export const CHARACTERS = {
       { id: 'shy', label: '微醺' },
       { id: 'surprised', label: '怔愣' },
       { id: 'sad', label: '黯然' },
+      { id: 'yukata_normal', label: '浴衣·平静' },
+      { id: 'yukata_happy', label: '浴衣·浅笑' },
+      { id: 'yukata_shy', label: '浴衣·微醺' },
+      { id: 'yukata_surprised', label: '浴衣·怔愣' },
+      { id: 'yukata_sad', label: '浴衣·黯然' },
     ],
     sprites: {
       normal: 'assets/sprites/ri_normal.png',
@@ -93,6 +108,11 @@ export const CHARACTERS = {
       shy: 'assets/sprites/ri_shy.png',
       surprised: 'assets/sprites/ri_surprised.png',
       sad: 'assets/sprites/ri_sad.png',
+      yukata_normal: 'assets/sprites/ri_yukata_normal.png',
+      yukata_happy: 'assets/sprites/ri_yukata_happy.png',
+      yukata_shy: 'assets/sprites/ri_yukata_shy.png',
+      yukata_surprised: 'assets/sprites/ri_yukata_surprised.png',
+      yukata_sad: 'assets/sprites/ri_yukata_sad.png',
     },
   },
   haru: {
@@ -128,12 +148,14 @@ export const BACKGROUNDS = {
     id: 'bg_post_office_int_day',
     src: 'assets/bg/bg_post_office_int_day.jpg',
     fallbackSrc: 'assets/bg/bg_post_office_int_day.png',
+    videoSrc: 'assets/video/bg_post_office_int_day.webm',
     label: '星轨邮局内部 · 晨光',
   },
   bg_post_office_int_evening: {
     id: 'bg_post_office_int_evening',
     src: 'assets/bg/bg_post_office_int_evening.jpg',
     fallbackSrc: 'assets/bg/bg_post_office_int_evening.png',
+    videoSrc: 'assets/video/bg_post_office_int_evening.webm',
     label: '星轨邮局内部 · 黄昏',
   },
   bg_coastal_road_day: {
@@ -193,6 +215,8 @@ export const EVENT_CGS = [
     id: 'cg_xiayin_confession',
     src: 'assets/cg/cg_xiayin_confession.jpg',
     fallbackSrc: 'assets/cg/cg_xiayin_confession.png',
+    videoMp4Src: 'assets/video/cg_xiayin_confession_v3.mp4',
+    videoSrc: 'assets/video/cg_xiayin_confession.webm',
     title: '落日灯塔的誓约',
     jpTitle: '夕暮れ灯台の誓い',
     route: 'xiayin',
@@ -223,6 +247,8 @@ export const EVENT_CGS = [
     id: 'cg_ri_meteors',
     src: 'assets/cg/cg_ri_meteors.jpg',
     fallbackSrc: 'assets/cg/cg_ri_meteors.png',
+    videoMp4Src: 'assets/video/cg_ri_meteors_v3.mp4',
+    videoSrc: 'assets/video/cg_ri_meteors.webm',
     title: '英仙座流星雨的约定',
     jpTitle: 'ペルセウス座流星群の約束',
     route: 'ri',
@@ -233,6 +259,8 @@ export const EVENT_CGS = [
     id: 'cg_true_epilogue',
     src: 'assets/cg/cg_true_epilogue.jpg',
     fallbackSrc: 'assets/cg/cg_true_epilogue.png',
+    videoMp4Src: 'assets/video/cg_true_epilogue_v3.mp4',
+    videoSrc: 'assets/video/cg_true_epilogue.webm',
     title: '一年后的星轨邮局',
     jpTitle: '一年後の星軌郵便局',
     route: 'true',
@@ -340,6 +368,17 @@ export const BGM_TRACKS = [
     key: 'D Major',
     mood: '余韵 · 钢琴尾奏与八音盒',
     linerNote: '片尾曲。回扣主题旋律，将所有泪水与微笑化作寄往未来的一枚邮戳，珍藏在记忆的木箱中。',
+  },
+  {
+    id: 'bgm_ending_vocal',
+    file: `10_starlight_vocal_theme${AUDIO_EXT}`,
+    src: `assets/audio/bgm/10_starlight_vocal_theme${AUDIO_EXT}`,
+    title: '致十年后的星轨 (Vocal ED)',
+    jpTitle: '十年後の君へ — Ending Theme',
+    bpm: '86',
+    key: 'D Major',
+    mood: '清澈女声 · 片尾主题歌',
+    linerNote: '全线片尾人声主题曲。以温柔的钢琴与木吉他起调，清澈女声唱出潮见町夏末的十年之约，在星光与海浪声中缓缓落幕。',
   },
 ];
 
@@ -721,7 +760,7 @@ export const CREDITS_SECTIONS = [
     items: [
       ['林夏音 (Hayashi Xiayin)', 'AI Voice · 明るく温かい'],
       ['白川璃 (Shirakawa Ri)', 'AI Voice · 静かで透き通る'],
-      ['原创配乐 (9 Tracks)', 'Starlight Acoustic & Piano Ensemble'],
+      ['原创配乐 (10 Tracks · 含片尾人声主题曲)', 'Starlight Acoustic & Piano Ensemble'],
       ['环境音与音效设计', 'Shiomi Foley Archive'],
     ],
   },
@@ -761,6 +800,97 @@ export function getBGMTrack(id) {
 export function getChapter(labelOrId) {
   return CHAPTERS.find((c) => c.id === labelOrId || c.label === labelOrId) || null;
 }
+
+export const CHAPTER_EYECATCHES = {
+  prologue: {
+    id: 'prologue',
+    src: 'assets/eyecatch/eyecatch_prologue.jpg',
+    routeTag: 'PROLOGUE · 星轨启程',
+    accent: '#D4AF6A',
+    stampCode: 'SHIOMI · 00',
+  },
+  daily: {
+    id: 'daily',
+    src: 'assets/eyecatch/eyecatch_daily_mail.jpg',
+    routeTag: 'COMMON ROUTE · 潮见町邮局',
+    accent: '#D4AF6A',
+    stampCode: 'SHIOMI · 01',
+  },
+  festival: {
+    id: 'festival',
+    src: 'assets/eyecatch/eyecatch_festival.jpg',
+    routeTag: 'SUMMER FESTIVAL · 海港灯会',
+    accent: '#F0A45D',
+    stampCode: 'HARBOR · 08',
+  },
+  xiayin: {
+    id: 'xiayin',
+    src: 'assets/eyecatch/eyecatch_xiayin.jpg',
+    routeTag: 'XIAYIN ROUTE · 林夏音线',
+    accent: '#E87A5D',
+    stampCode: 'XIAYIN · 07',
+  },
+  ri: {
+    id: 'ri',
+    src: 'assets/eyecatch/eyecatch_ri.jpg',
+    routeTag: 'RI ROUTE · 白川璃线',
+    accent: '#6B8FD4',
+    stampCode: 'SHIRAKAWA · 11',
+  },
+  finale: {
+    id: 'finale',
+    src: 'assets/eyecatch/eyecatch_finale.jpg',
+    routeTag: 'EPILOGUE · 十年之约',
+    accent: '#F2D28B',
+    stampCode: 'STARLIGHT · ∞',
+  },
+};
+
+const CHAPTER_EYECATCH_MAP = {
+  prologue: 'prologue',
+  start: 'prologue',
+  ch1: 'daily',
+  ch2: 'daily',
+  ch3: 'daily',
+  ch3_festival: 'festival',
+  ri_ch5: 'festival',
+  xiayin_ch4: 'xiayin',
+  xiayin_ch5: 'xiayin',
+  xiayin_ch6: 'xiayin',
+  xiayin_ch7: 'xiayin',
+  ri_ch4: 'ri',
+  ri_ch6: 'ri',
+  ri_ch7: 'ri',
+  ri_epilogue: 'ri',
+  end_normal: 'finale',
+  true_epilogue: 'finale',
+};
+
+export function getChapterEyecatch(chapterId) {
+  const id = String(chapterId || '').trim();
+  const mapped = CHAPTER_EYECATCH_MAP[id];
+  if (mapped && CHAPTER_EYECATCHES[mapped]) return CHAPTER_EYECATCHES[mapped];
+  if (id.startsWith('xiayin')) return CHAPTER_EYECATCHES.xiayin;
+  if (id.startsWith('ri')) return CHAPTER_EYECATCHES.ri;
+  return CHAPTER_EYECATCHES.daily;
+}
+
+export const CUTSCENE_VIDEOS = {
+  op: {
+    id: 'op',
+    file: 'op.mp4',
+    src: 'assets/video/op.mp4',
+    title: 'Opening Theme · 夏終わりの星軌',
+    enabledInWeb: false,
+  },
+  ed: {
+    id: 'ed',
+    file: 'ed.mp4',
+    src: 'assets/video/ed.mp4',
+    title: 'Ending Theme · 星軌の果てで、また夏に',
+    enabledInWeb: false,
+  },
+};
 
 export function getAchievement(id) {
   return ACHIEVEMENTS.find((a) => a.id === id) || null;

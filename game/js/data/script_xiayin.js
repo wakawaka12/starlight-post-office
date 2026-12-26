@@ -1403,10 +1403,20 @@ export const SCRIPT_XIAYIN = {
     { type: 'say', text: '夏天终究会随着季节远去，蝉鸣也会被秋虫温柔地接替；可是只要风还在吹，海还在闪烁，那间名叫“星轨”的小小邮局就永远亮着温暖的灯——' },
     { type: 'say', text: '而寄给你的每一封信，从此再也不会逾期。' },
 
+    { type: 'char_hide', id: 'xiayin', anim: 'fade' },
+    {
+      type: 'say',
+      text: '我们迎着秋日澄澈的海风重新蹬起脚踏车。银蓝色的车轮压过铺满碎金阳光的海岸公路，把两道紧紧依偎的影子拉得很长、很长。',
+    },
+    {
+      type: 'say',
+      text: '熟悉的旋律仿佛伴着潮汐声从海平线尽头轻轻漫了过来——这一次，再也没有什么能把我们与夏天分开了。',
+    },
+    { type: 'bgm', id: null, fade: 1200 },
+    { type: 'ambience', id: null, fade: 900 },
     { type: 'set', flag: 'xiayin_true_end_cleared', value: true },
     { type: 'achievement', id: 'ach_xiayin_true' },
     { type: 'sfx', id: 'sfx_achievement' },
-    { type: 'char_hide', id: 'xiayin', anim: 'fade' },
     {
       type: 'ending',
       id: 'end_xiayin_true',

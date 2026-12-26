@@ -8,3 +8,7 @@ Thumbs.db
 *.tmp
 *.log
 local_asset_kit/archive/
+_backup_*/
+local_asset_kit/inbox/
+local_asset_kit/import_state.json
+tools/raw_art/

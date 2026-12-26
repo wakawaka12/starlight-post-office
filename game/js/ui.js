@@ -13,6 +13,7 @@ import {
   EVENT_CGS,
   GAME_META,
   KEY_VISUAL,
+  getChapterEyecatch,
   getCharacter,
 } from './data/manifest.js';
 import { formatPlayTime, formatTimestamp } from './state.js';
@@ -62,6 +63,7 @@ export class VNUI {
     this.spritesVisible = true;
     this.chapterCardTimer = null;
     this.chapterCardDone = null;
+    this.chapterCardShownAt = 0;
     this.creditsDone = null;
     this.creditsRaf = null;
     this.musicRaf = null;
@@ -90,6 +92,8 @@ export class VNUI {
 
     // Title
     this.titleKV = document.getElementById('title-kv-img');
+    this.titleBgWrap = this.titleKV?.parentElement || null;
+    this.titleKVVideo = document.getElementById('title-kv-video');
     this.btnTitleContinue = document.getElementById('btn-title-continue');
     this.btnTitleSecret = document.getElementById('btn-title-secret');
     this.titleMetaStats = document.getElementById('title-meta-stats');
@@ -112,6 +116,10 @@ export class VNUI {
 
     // Chapter intertitle card
     this.chapterCard = document.getElementById('chapter-card');
+    this.chapterCardImg = document.getElementById('chapter-card-img');
+    this.chapterCardRoute = document.getElementById('chapter-card-route');
+    this.chapterCardStampDate = document.getElementById('chapter-card-stamp-date');
+    this.chapterCardStampCode = document.getElementById('chapter-card-stamp-code');
     this.chapterCardDate = document.getElementById('chapter-card-date');
     this.chapterCardTitle = document.getElementById('chapter-card-title');
     this.chapterCardSubtitle = document.getElementById('chapter-card-subtitle');
@@ -177,6 +185,36 @@ export class VNUI {
       attachImageFallback(this.titleKV, KEY_VISUAL.fallbackSrc);
       this.titleKV.src = KEY_VISUAL.src;
     }
+    if (this.titleKVVideo && (KEY_VISUAL.videoMp4Src || KEY_VISUAL.videoSrc)) {
+      this.titleKVVideo.addEventListener('playing', () => {
+        this.titleKVVideo.classList.add('is-playing');
+        this.titleBgWrap?.classList.add('has-video-playing');
+      });
+      this.titleKVVideo.addEventListener('error', () => {
+        this.titleKVVideo.classList.remove('is-playing');
+        this.titleBgWrap?.classList.remove('has-video-playing');
+      });
+      this._setVideoSources(this.titleKVVideo, KEY_VISUAL);
+    }
+  }
+
+  _setVideoSources(videoEl, def) {
+    if (!videoEl || !def) return;
+    videoEl.removeAttribute('src');
+    while (videoEl.firstChild) videoEl.removeChild(videoEl.firstChild);
+    if (def.videoMp4Src) {
+      const s = document.createElement('source');
+      s.src = def.videoMp4Src;
+      s.type = 'video/mp4';
+      videoEl.appendChild(s);
+    }
+    if (def.videoSrc) {
+      const s = document.createElement('source');
+      s.src = def.videoSrc;
+      s.type = 'video/webm';
+      videoEl.appendChild(s);
+    }
+    videoEl.load();
   }
 
   _bindCoreEvents() {
@@ -318,6 +356,11 @@ export class VNUI {
     }
     if (name === 'title') {
       this.refreshTitleScreen();
+      if (this.titleKVVideo && (KEY_VISUAL.videoMp4Src || KEY_VISUAL.videoSrc) && this.titleKVVideo.paused) {
+        this.titleKVVideo.play().catch(() => {});
+      }
+    } else if (this.titleKVVideo) {
+      this.titleKVVideo.pause();
     }
   }
 
@@ -358,9 +401,11 @@ export class VNUI {
   clearStage() {
     for (const layer of this.bgLayers) {
       if (!layer) continue;
+      layer.querySelectorAll('video').forEach((v) => v.pause());
       layer.style.opacity = '0';
       layer.innerHTML = '';
     }
+    this.cgLayer.querySelectorAll('video').forEach((v) => v.pause());
     this.cgLayer.innerHTML = '';
     this.cgLayer.style.opacity = '0';
     this.cgActiveEl = null;
@@ -373,6 +418,17 @@ export class VNUI {
     this.dialogueText.textContent = '';
     this.dialogueJp.textContent = '';
     this.speakerPlate.classList.add('is-hidden');
+  }
+
+  clearSpritesForTransition() {
+    this.spriteLayer.innerHTML = '';
+    this.spriteEls.clear();
+    this.spritesVisible = true;
+    this.spriteLayer.classList.remove('is-hidden-for-cg');
+    this.dialogueText.textContent = '';
+    this.dialogueJp.textContent = '';
+    this.speakerPlate.classList.add('is-hidden');
+    this.setWaitingIndicator(false);
   }
 
   setBackground(bgDef, { transition = 'fade', duration = 700, filter = 'none' } = {}) {
@@ -391,12 +447,30 @@ export class VNUI {
     nextLayer.innerHTML = '';
     nextLayer.appendChild(img);
 
+    if (bgDef.videoMp4Src || bgDef.videoSrc) {
+      const vid = document.createElement('video');
+      vid.className = 'bg-video';
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.autoplay = true;
+      vid.preload = 'auto';
+      vid.style.filter = filter || 'none';
+      vid.setAttribute('aria-hidden', 'true');
+      vid.addEventListener('playing', () => vid.classList.add('is-playing'), { once: true });
+      vid.addEventListener('error', () => vid.remove(), { once: true });
+      this._setVideoSources(vid, bgDef);
+      nextLayer.appendChild(vid);
+      vid.play().catch(() => {});
+    }
+
     if (transition === 'cut' || duration <= 0) {
       nextLayer.style.transition = 'none';
       nextLayer.style.transform = 'translateX(0)';
       nextLayer.style.opacity = '1';
       prevLayer.style.transition = 'none';
       prevLayer.style.opacity = '0';
+      prevLayer.querySelectorAll('video').forEach((v) => { v.pause(); v.remove(); });
       return;
     }
 
@@ -419,31 +493,62 @@ export class VNUI {
 
     prevLayer.style.transition = `opacity ${duration}ms ease`;
     prevLayer.style.opacity = '0';
+    setTimeout(() => {
+      if (this.bgLayers[this.bgFrontIdx] !== prevLayer) {
+        prevLayer.querySelectorAll('video').forEach((v) => { v.pause(); v.remove(); });
+      }
+    }, duration + 60);
   }
 
   setCG(cgDef, { transition = 'fade', duration = 850 } = {}) {
+    const wrap = document.createElement('div');
+    wrap.className = 'cg-img';
+
     const img = document.createElement('img');
     img.className = 'cg-img';
     img.alt = cgDef.title || '';
     attachImageFallback(img, cgDef.fallbackSrc);
     img.src = cgDef.src;
+    wrap.appendChild(img);
+
+    if (cgDef.videoMp4Src || cgDef.videoSrc) {
+      const vid = document.createElement('video');
+      vid.className = 'cg-video';
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.autoplay = true;
+      vid.preload = 'auto';
+      vid.setAttribute('aria-hidden', 'true');
+      vid.addEventListener('playing', () => vid.classList.add('is-playing'), { once: true });
+      vid.addEventListener('error', () => vid.remove(), { once: true });
+      this._setVideoSources(vid, cgDef);
+      wrap.appendChild(vid);
+      vid.play().catch(() => {});
+    }
 
     const oldEl = this.cgActiveEl;
-    this.cgActiveEl = img;
+    this.cgActiveEl = wrap;
     this.cgLayer.style.opacity = '1';
-    this.cgLayer.appendChild(img);
+    this.cgLayer.appendChild(wrap);
 
     if (transition === 'cut' || duration <= 0) {
-      img.style.opacity = '1';
-      if (oldEl) oldEl.remove();
+      wrap.style.opacity = '1';
+      if (oldEl) {
+        oldEl.querySelectorAll('video').forEach((v) => v.pause());
+        oldEl.remove();
+      }
       return;
     }
-    img.style.opacity = '0';
-    void img.offsetWidth;
-    img.style.transition = `opacity ${duration}ms ease`;
-    img.style.opacity = '1';
+    wrap.style.opacity = '0';
+    void wrap.offsetWidth;
+    wrap.style.transition = `opacity ${duration}ms ease`;
+    wrap.style.opacity = '1';
     if (oldEl) {
-      setTimeout(() => oldEl.remove(), duration + 40);
+      setTimeout(() => {
+        oldEl.querySelectorAll('video').forEach((v) => v.pause());
+        oldEl.remove();
+      }, duration + 40);
     }
   }
 
@@ -455,6 +560,7 @@ export class VNUI {
       return;
     }
     if (transition === 'cut' || duration <= 0) {
+      oldEl.querySelectorAll('video').forEach((v) => v.pause());
       oldEl.remove();
       this.cgLayer.style.opacity = '0';
       return;
@@ -462,6 +568,7 @@ export class VNUI {
     oldEl.style.transition = `opacity ${duration}ms ease`;
     oldEl.style.opacity = '0';
     setTimeout(() => {
+      oldEl.querySelectorAll('video').forEach((v) => v.pause());
       oldEl.remove();
       if (!this.cgActiveEl) this.cgLayer.style.opacity = '0';
     }, duration + 40);
@@ -652,23 +759,51 @@ export class VNUI {
   showChapterCard(info, onDone) {
     clearTimeout(this.chapterCardTimer);
     this.chapterCardDone = onDone;
+
+    const eyecatch = getChapterEyecatch(info.id);
+    if (this.chapterCard) {
+      this.chapterCard.style.setProperty('--cc-accent', eyecatch.accent || '#D4AF6A');
+    }
+    if (this.chapterCardImg && eyecatch.src) {
+      this.chapterCardImg.src = eyecatch.src;
+    }
+    if (this.chapterCardRoute) {
+      this.chapterCardRoute.textContent = eyecatch.routeTag || '';
+    }
+    if (this.chapterCardStampCode) {
+      this.chapterCardStampCode.textContent = eyecatch.stampCode || 'SHIOMI';
+    }
+    if (this.chapterCardStampDate) {
+      const m = /(\d{1,2})\s*月\s*(\d{1,2})\s*日/.exec(info.date || '');
+      this.chapterCardStampDate.textContent = m
+        ? `${m[1].padStart(2, '0')}.${m[2].padStart(2, '0')}`
+        : info.date
+        ? String(info.date).slice(0, 6)
+        : 'SUMMER';
+    }
+
     this.chapterCardDate.textContent = info.date || '';
     this.chapterCardTitle.textContent = info.title || '';
     this.chapterCardSubtitle.textContent = info.subtitle || '';
     this.chapterCardSubtitle.classList.toggle('is-hidden', !info.subtitle);
+
+    // 重置 Ken Burns 与错峰淡入动效
+    this.chapterCard.classList.remove('is-visible');
+    void this.chapterCard.offsetWidth;
     this.chapterCard.classList.add('is-visible');
+    this.chapterCardShownAt = performance.now();
     this.audio.playSFX('sfx_page_turn');
 
     this.chapterCardTimer = setTimeout(() => {
-      this.hideChapterCard();
       const cb = this.chapterCardDone;
-      this.chapterCardDone = null;
+      this.hideChapterCard();
       cb?.();
-    }, 2200);
+    }, 3600);
   }
 
   hideChapterCard() {
     clearTimeout(this.chapterCardTimer);
+    this.chapterCardDone = null;
     this.chapterCard.classList.remove('is-visible');
   }
 
@@ -1255,7 +1390,7 @@ export class VNUI {
   openMusicRoom() {
     const currentIdx = BGM_TRACKS.findIndex((t) => t.id === this.audio.currentBgmId);
     this.musicIndex = currentIdx >= 0 ? currentIdx : 0;
-    this._openModal('music', '音乐鉴赏室', 'ORIGINAL SOUNDTRACK · 9 TRACKS', true);
+    this._openModal('music', '音乐鉴赏室', `ORIGINAL SOUNDTRACK · ${BGM_TRACKS.length} TRACKS`, true);
     this._renderMusicRoom();
     this._startMusicVisualizer();
   }

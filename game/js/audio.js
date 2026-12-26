@@ -26,6 +26,8 @@ export class AudioEngine {
     this.activeBgmDeck = 0;
     this.currentBgmId = null;
     this.bgmFadeTimer = null;
+    this.bgmLoopTimer = null;
+    this._loopRelayLock = false;
     this.bgmLoop = true;
     this.bgmEndedCallback = null;
     this.musicRoomOverride = false;
@@ -211,6 +213,8 @@ export class AudioEngine {
     this.currentBgmId = id;
 
     clearInterval(this.bgmFadeTimer);
+    this.bgmFadeTimer = null;
+    this._loopRelayLock = false;
     oldDeck.dataset.active = '0';
     newDeck.dataset.active = '1';
     newDeck.loop = this.bgmLoop;
@@ -229,6 +233,7 @@ export class AudioEngine {
       });
     };
     startPlay();
+    this._startBgmLoopRelay();
 
     if (fadeMs <= 0) {
       oldDeck.pause();
@@ -242,8 +247,11 @@ export class AudioEngine {
     this.bgmFadeTimer = setInterval(() => {
       const p = Math.min(1, (performance.now() - startTime) / fadeMs);
       const curTarget = this._vol('bgmVol');
-      oldDeck.volume = Math.max(0, startOldVol * (1 - p));
-      newDeck.volume = Math.max(0, curTarget * p);
+      // 等功率正弦交叉淡化曲线，避免切歌中段声音能量塌陷
+      const outGain = Math.cos(p * Math.PI * 0.5);
+      const inGain = Math.sin(p * Math.PI * 0.5);
+      oldDeck.volume = Math.max(0, startOldVol * outGain);
+      newDeck.volume = Math.max(0, curTarget * inGain);
       if (p >= 1) {
         clearInterval(this.bgmFadeTimer);
         this.bgmFadeTimer = null;
@@ -253,8 +261,89 @@ export class AudioEngine {
     }, 30);
   }
 
+  _startBgmLoopRelay() {
+    if (this.bgmLoopTimer) return;
+    this.bgmLoopTimer = setInterval(() => {
+      if (
+        !this.bgmLoop ||
+        !this.currentBgmId ||
+        this._userPausedBgm ||
+        this._loopRelayLock ||
+        this.bgmFadeTimer
+      ) {
+        return;
+      }
+      const activeDeck = this.bgmDecks[this.activeBgmDeck];
+      if (!activeDeck || activeDeck.paused || !activeDeck.src) return;
+      const dur = activeDeck.duration;
+      const cur = activeDeck.currentTime;
+      if (!Number.isFinite(dur) || dur <= 12) return;
+      // 距离曲尾 <= 2.6s 时在另一条 Audio Deck 提前接力淡入，彻底消灭 EOF 回绕断音
+      if (dur - cur <= 2.6) {
+        this._triggerBgmLoopRelay();
+      }
+    }, 200);
+  }
+
+  _stopBgmLoopRelay() {
+    if (this.bgmLoopTimer) {
+      clearInterval(this.bgmLoopTimer);
+      this.bgmLoopTimer = null;
+    }
+    this._loopRelayLock = false;
+  }
+
+  _triggerBgmLoopRelay() {
+    const oldDeck = this.bgmDecks[this.activeBgmDeck];
+    const nextIdx = 1 - this.activeBgmDeck;
+    const newDeck = this.bgmDecks[nextIdx];
+    if (!oldDeck || !newDeck || !oldDeck.src) return;
+
+    this._loopRelayLock = true;
+    const trackSrc = oldDeck.src;
+    oldDeck.dataset.active = '0';
+    newDeck.dataset.active = '1';
+    newDeck.loop = this.bgmLoop;
+    if (newDeck.src !== trackSrc) {
+      newDeck.src = trackSrc;
+    }
+    newDeck.currentTime = 0;
+    newDeck.volume = 0;
+    this.activeBgmDeck = nextIdx;
+
+    newDeck.play().catch(() => {
+      // 接力播放失败则回退到原轨继续
+      oldDeck.dataset.active = '1';
+      newDeck.dataset.active = '0';
+      this.activeBgmDeck = 1 - nextIdx;
+      this._loopRelayLock = false;
+      return;
+    });
+
+    const relayMs = 2200;
+    const startOldVol = oldDeck.volume;
+    const startTime = performance.now();
+    this.bgmFadeTimer = setInterval(() => {
+      const p = Math.min(1, (performance.now() - startTime) / relayMs);
+      const curTarget = this._vol('bgmVol');
+      const outGain = Math.cos(p * Math.PI * 0.5);
+      const inGain = Math.sin(p * Math.PI * 0.5);
+      oldDeck.volume = Math.max(0, startOldVol * outGain);
+      newDeck.volume = Math.max(0, curTarget * inGain);
+      if (p >= 1) {
+        clearInterval(this.bgmFadeTimer);
+        this.bgmFadeTimer = null;
+        oldDeck.pause();
+        oldDeck.volume = 0;
+        this._loopRelayLock = false;
+      }
+    }, 30);
+  }
+
   stopBGM(fadeMs = 700) {
     clearInterval(this.bgmFadeTimer);
+    this.bgmFadeTimer = null;
+    this._stopBgmLoopRelay();
     this.currentBgmId = null;
     const deck = this.bgmDecks[this.activeBgmDeck];
     deck.dataset.active = '0';

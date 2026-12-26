@@ -156,7 +156,7 @@ export const SCRIPT_RI = {
       type: 'say',
       who: 'ri',
       expr: 'shy',
-      text: '「唔……被发现了呢。因为……听说妈妈当年来潮见町的时候，也在那个穹顶下画过英仙座的星轨图。我想再对照一下方位，说不定能想起那张没署名的明信片藏在哪里……」',
+      text: '「唔……被发现了呢。听说妈妈当年也在这座穹顶下画过英仙座星图。我想再对照一下，也许能想起那张明信片藏在哪……」',
       voice: 'vo_r_010',
       jp: '「う……ばれちゃいましたね。だって……母が昔この町へ来たとき、あのドームの下でペルセウス座の星図を描いたって聞いたから。方角を確かめれば、宛名のない葉書の手がかりが見つかるかなって……」',
     },
@@ -587,11 +587,11 @@ export const SCRIPT_RI = {
       who: 'narrator',
       text: '远处主街传来太鼓沉闷而欢快的鼓点，摊位间弥漫着酱油烤玉米、章鱼烧与海盐汽水的香气。水面则倒映着千百盏摇曳的灯火，仿佛整片星空都融化在了防波堤脚下。',
     },
-    { type: 'char', id: 'ri', expr: 'normal', pos: 'center', anim: 'fade' },
+    { type: 'char', id: 'ri', expr: 'yukata_normal', pos: 'center', anim: 'fade' },
     {
       type: 'say',
       who: 'ri',
-      expr: 'surprised',
+      expr: 'yukata_surprised',
       text: '「哇……原来夜晚的港湾会变得这么亮啊。连海水都在一闪一闪地发着金光呢。」',
       voice: 'vo_r_030',
       jp: '「わぁ……夜の港って、こんなに明るくなるんですね。海の水まで、きらきら金色に光っています」',
@@ -604,7 +604,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'normal',
+      expr: 'yukata_normal',
       text: '「嗯……人一多就会稍微有点紧张，以前搬家前，总是早早从二楼窗户远远看一会儿就关灯睡觉了。」',
       voice: 'vo_r_031',
       jp: '「はい……人が多いと少し緊張してしまって。前はいつも、二階の窓から遠くで少しだけ眺めて、そのまま寝ていたんです」',
@@ -612,7 +612,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「不过今天有晴君在身边，好像连熙熙攘攘的鼓声都变得安心起来了。」',
       voice: 'vo_r_032',
       jp: '「でも今日は晴くんが隣にいるから、賑やかな太鼓の音まで、なんだか安心する音に聞こえます」',
@@ -630,7 +630,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'surprised',
+      expr: 'yukata_surprised',
       text: '「夏音小姐给我的……？哇，还温热着呢！闻起来有好清爽的柠檬香气……夏音小姐真的像太阳一样温柔啊。」',
       voice: 'vo_r_033',
       jp: '「夏音さんから私に……？　わぁ、まだ少し温かいですね。爽やかなレモンの香りがします……夏音さんって、本当にお日様みたいに優しい人ですね」',
@@ -643,7 +643,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'shy',
+      expr: 'yukata_shy',
       text: '「苹、苹果糖……？就是那种裹着红亮亮玻璃糖衣的吗？总觉得咬下去会发出好响亮的声音，有点不好意思……」',
       voice: 'vo_r_034',
       jp: '「り、りんご飴……ですか？　あの赤くてぴかぴかな飴が掛かった……。かじったら大きな音がしそうで、ちょっと恥ずかしいです……」',
@@ -656,7 +656,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「真的吗？那、那就拜托晴君了！我还想顺便尝尝刚才那个冒着热气的小鱼形状点心……」',
       voice: 'vo_r_035',
       jp: '「本当ですか？　じゃ、じゃあお願いしてもいいですか、晴くん！　さっきの湯気が出ていた、お魚の形のお菓子も食べてみたいです……」',
@@ -674,7 +674,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'normal',
+      expr: 'yukata_normal',
       text: '「你看那条白色的，尾巴好像我水彩盒里不小心晕开的胭脂色……不过还是别捞它好了，让它在水里自由地游着更可爱呢。」',
       voice: 'vo_r_036',
       jp: '「あの白い子、しっぽが水彩パレットで滲んだ紅色みたいですね……でも、掬わないでおきましょうか。そのまま泳いでいる方が可愛いですから」',
@@ -692,7 +692,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「……唔！咔嚓脆脆的，然后里面的苹果又酸又甜，冰冰凉凉的……这就是夏祭的味道啊。」',
       voice: 'vo_r_037',
       jp: '「……んっ！　かりっとしていて、中のりんごは甘酸っぱくて冷たくて……これが、夏祭りの味なんですね」',
@@ -702,11 +702,11 @@ export const SCRIPT_RI = {
       who: 'haru',
       text: '「慢点吃，你嘴角沾了一点点鲷鱼烧的碎屑哦。」',
     },
-    { type: 'char', id: 'ri', expr: 'shy', pos: 'center', anim: 'blush' },
+    { type: 'char', id: 'ri', expr: 'yukata_shy', pos: 'center', anim: 'blush' },
     {
       type: 'say',
       who: 'ri',
-      expr: 'shy',
+      expr: 'yukata_shy',
       text: '「欸……？在、在哪里？这边吗？还是这边？」',
       voice: 'vo_r_038',
       jp: '「えっ……？　ど、どこですか？　こっち？　それともこっち……？」',
@@ -719,7 +719,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「唔……总觉得刚才的自己，一定笨拙得像第一天出门逛街的小孩子呢。」',
       voice: 'vo_r_039',
       jp: '「うぅ……今の私、きっと初めてお買い物に来た子供みたいに、不器用でしたよね」',
@@ -732,7 +732,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'shy',
+      expr: 'yukata_shy',
       text: '「……晴君真是的。再这么夸下去，我手里的纸杯都要拿不稳了。」',
       voice: 'vo_r_040',
       jp: '「……もう、晴くんったら。そんなに褒められたら、持ってるカップを落としちゃいそうです」',
@@ -756,7 +756,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'sad',
+      expr: 'yukata_sad',
       text: '「……真美啊。可是，越是明亮的东西，熄灭的时候就会越快变成白色的烟呢。」',
       voice: 'vo_r_041',
       jp: '「……綺麗ですね。でも、明るいものほど、消えるときにあっという間に白い煙になってしまいます」',
@@ -769,7 +769,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'sad',
+      expr: 'yukata_sad',
       text: '「晴君……你有没有觉得，夏天其实是个很爱捉迷藏的季节？」',
       voice: 'vo_r_042',
       jp: '「晴くん……夏って、かくれんぼがすごく上手な季節だなって、思いませんか？」',
@@ -777,7 +777,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'sad',
+      expr: 'yukata_sad',
       text: '「妈妈不在以后，我跟着亲戚辗转过好几个城市。每一次刚刚记住放学路上的花香，刚刚交到一个能借橡皮的朋友，转眼就已经到了装箱搬家的秋天……」',
       voice: 'vo_r_043',
       jp: '「母がいなくなってから、親戚の家をいくつも転々としました。ようやく通学路の花の匂いを覚えて、消しゴムを貸し合える友達ができかけた頃には、もう引っ越しの箱に詰める秋が来ていて……」',
@@ -785,7 +785,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'sad',
+      expr: 'yukata_sad',
       text: '「旧素描本一页页泛黄，很多人的声音也在梦里渐渐模糊了。我其实……一直都很害怕。」',
       voice: 'vo_r_044',
       jp: '「古いスケッチブックが少しずつ黄ばんで、いろんな人の声も夢の中で薄れていくんです。私、本当は……ずっと怖かったんです」',
@@ -793,8 +793,8 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'sad',
-      text: '「害怕九月一到，蝉鸣一停，晴君就会拖着行李箱坐上回东京的电车。然后邮局的午后、蓝金色的光、还有苹果糖的味道，全都会像刚才那朵烟花一样散在海风里……」',
+      expr: 'yukata_sad',
+      text: '「我怕九月一到蝉鸣一停，晴君就会坐上回东京的电车。然后午后的阳光、苹果糖的味道，都会像烟花一样散在海风里……」',
       voice: 'vo_r_045',
       jp: '「九月が来て、蝉が鳴き止んだら、晴くんも荷物を持って街行きの電車に乗ってしまうのかなって。そしたら、郵便局の午後も、青と金色の光も、りんご飴の味も、全部さっきの花火みたいに消えてしまうのかなって……」',
     },
@@ -822,7 +822,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'surprised',
+      expr: 'yukata_surprised',
       text: '「……晴君……？」',
       voice: 'vo_r_046',
       jp: '「……晴くん……？」',
@@ -858,7 +858,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「……啊……好暖和。」',
       voice: 'vo_r_047',
       jp: '「……あ……あったかい」',
@@ -872,7 +872,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'shy',
+      expr: 'yukata_shy',
       text: '「晴君的手指……比刚才捧在手心里的鲷鱼烧还要暖和呢。这样的话，就算烟花很快落下去，我好像也不会再害怕了。」',
       voice: 'vo_r_048',
       jp: '「晴くんの指……さっき手に持っていたたい焼きよりも温かいですね。これなら、花火がすぐ落ちてしまっても、もう怖くない気がします」',
@@ -885,7 +885,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「嗯……！拉勾上吊，一百年都不许变。如果星轨真的记得人间所有的约定，那我也希望它能记住今天晚上晴君的温度。」',
       voice: 'vo_r_049',
       jp: '「うん……！　指切りげんまん、ですね。もし星の軌跡が地上の約束をぜんぶ覚えていてくれるなら、今夜の晴くんの温度も、ずっと忘れずにいてほしいです」',
@@ -903,7 +903,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'normal',
+      expr: 'yukata_normal',
       text: '「以前我觉得，自己只是这颗星球上一个不小心跟丢了妈妈的迷路小孩……只能不断翻看旧照片，才能确认自己被爱过。」',
       voice: 'vo_r_050',
       jp: '「前の私は、お母さんとはぐれてしまった迷子の子供みたいに……古い写真ばかりめくらないと、愛されていたことも確かめられない気がしていました」',
@@ -911,7 +911,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「可是遇见晴君以后……我觉得现在的每一秒，都值得被认真地画进素描本里。」',
       voice: 'vo_r_051',
       jp: '「でも、晴くんに出会ってから……今この一秒一秒が、ぜんぶ大切にスケッチブックへ残したい時間になったんです」',
@@ -924,7 +924,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'shy',
+      expr: 'yukata_shy',
       text: '「呵呵……那就由我来画画，晴君负责记住声音和海风的味道。我们两个人一起的话，这个夏天就不会褪色了吧？」',
       voice: 'vo_r_052',
       jp: '「ふふ……じゃあ私が絵を描いて、晴くんは音と潮風の匂いを覚えていてくれますか？　ふたり一緒なら、この夏はきっと色褪せませんよね」',
@@ -937,7 +937,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「十年后啊……那到时候，我们还要再来这个旧码头吗？还要再吃切开的苹果糖吗？」',
       voice: 'vo_r_053',
       jp: '「十年後かぁ……そのときも、またこの古い桟橋へ来ましょうね。そしてまた、カットしたりんご飴を一緒に食べませんか？」',
@@ -950,7 +950,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「唔……晴君好坏，连十年后都要记着这件事呢……不过，被你这样记着，其实一点也不讨厌。」',
       voice: 'vo_r_054',
       jp: '「うぅ……晴くんったら、十年後までそのこと覚えてるんですね……でも、そうやって覚えていてもらえるの、ちっとも嫌じゃないです」',
@@ -978,7 +978,7 @@ export const SCRIPT_RI = {
             {
               type: 'say',
               who: 'ri',
-              expr: 'happy',
+              expr: 'yukata_happy',
               text: '「……嗯！那等秋风把枫叶吹落的时候，我还要带着保温壶去邮局看晴君。我们再一起喝热茶。」',
               voice: 'vo_r_055',
               jp: '「……はい！　じゃあ秋の風が紅葉を落とす頃にも、私、保温ポットを持って郵便局へ行きますね。また一緒にお茶を飲みましょう」',
@@ -998,7 +998,7 @@ export const SCRIPT_RI = {
             {
               type: 'say',
               who: 'ri',
-              expr: 'shy',
+              expr: 'yukata_shy',
               text: '「啊……！整、整只手都握住了……晴君的掌心，真的好大好暖和……那、明年的信，一定要盖上最漂亮的星轨邮戳哦。」',
               voice: 'vo_r_056',
               jp: '「あっ……！　て、手のひら全部……晴くんの手、本当に大きくて温かいですね……じゃあ、来年の手紙には、一番綺麗な星の消印を押してくださいね」',
@@ -1018,11 +1018,11 @@ export const SCRIPT_RI = {
       text: '最后一发盛大的垂柳金火在海面上缓缓坠落，拉出万道细柔的银丝，最终化作静默的余烬，消散在星辰渐显的深空之中。',
     },
     { type: 'cg_clear', transition: 'fade', duration: 900 },
-    { type: 'char', id: 'ri', expr: 'happy', pos: 'center', anim: 'fade' },
+    { type: 'char', id: 'ri', expr: 'yukata_happy', pos: 'center', anim: 'fade' },
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「……烟花结束了呢。可是奇怪，我一点也不觉得寂寞了。」',
       voice: 'vo_r_057',
       jp: '「……花火、終わってしまいましたね。でも不思議です。ちっとも寂しくありません」',
@@ -1035,7 +1035,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'shy',
+      expr: 'yukata_shy',
       text: '「嗯，好。那个……走回邮局的路有点暗，晴君……能不能再多牵一会儿……？」',
       voice: 'vo_r_058',
       jp: '「はい。……あの、郵便局へ戻る坂道、少し暗いので……晴くん、もう少しだけ……手を繋いでいてもいいですか……？」',
@@ -1055,7 +1055,7 @@ export const SCRIPT_RI = {
     {
       type: 'say',
       who: 'ri',
-      expr: 'happy',
+      expr: 'yukata_happy',
       text: '「嗯！有晴君陪着我找，我总觉得……妈妈的信一定会出现在我们面前的。」',
       voice: 'vo_r_059',
       jp: '「はい！　晴くんが一緒に探してくれるなら……きっとお母さんの葉書、私たちに見つけてもらえますよね」',
@@ -1158,7 +1158,7 @@ export const SCRIPT_RI = {
       type: 'say',
       who: 'xiayin',
       expr: 'normal',
-      text: '「……喂，晴。好好陪着璃吧。那孩子为了找她妈妈留下的那封信，一个人憋在心里忍了好久呢。要是敢笨手笨脚地弄哭她，我可是会把你今年的柠檬糖全没收的哦！」',
+      text: '「……喂，晴。好好陪着璃吧。她为了妈妈留下的信忍了好久。要是敢笨手笨脚弄哭她，我可是会把你今年的柠檬糖全没收的哦！」',
       voice: 'vo_r_066',
       jp: '「……ねえ、晴。ちゃんと璃ちゃんのこと、支えてあげてよね。あの子、お母さんの手紙を探すために、ずっとひとりで我慢してたんだから。泣かせたりしたら、今年のレモンキャンディ全部没収だからね！」',
     },
@@ -1332,7 +1332,7 @@ export const SCRIPT_RI = {
       type: 'say',
       who: 'ri',
       expr: 'sad',
-      text: '「……『我拜托了潮见町那位温柔的老邮差恒一先生，把这张没有贴邮票的信偷偷留在这只箱子里。因为妈妈知道，自己大概没法亲眼看到你长成十八岁的模样。』」',
+      text: '「……『我拜托恒一先生把这封没贴邮票的信留在这只箱子里。因为妈妈知道，自己大概没法亲眼看到你长成十八岁的模样。』」',
       voice: 'vo_r_075',
       jp: '「……『潮見町の優しい郵便屋さん、恒一さんにお願いして、切手のないこの葉書をこっそり箱にしまってもらいました。お母さんはたぶん、あなたが大人になる姿をすぐそばで見届けられないと思ったから』」',
     },
@@ -2234,6 +2234,19 @@ export const SCRIPT_RI = {
       who: 'narrator',
       text: '廊檐上的黄铜风铃轻轻晃响。我们相视一笑，牵着手朝洒满阳光的海岸坡道望去——蓝天辽阔无边，远处的邮船正拉响悠长温暖的汽笛，仿佛在替我们盖下一枚永远不会褪色的幸福邮戳。',
     },
+    { type: 'char_hide', id: 'all', anim: 'fade' },
+    {
+      type: 'say',
+      who: 'narrator',
+      text: '秋日的暖阳慢慢为海面镀上一层柔和的金边，我们把彼此的手牵得更紧了一些。曾经以为遥不可及的星轨，如今正安静地铺展在脚下漫长而温柔的每一天里。',
+    },
+    {
+      type: 'say',
+      who: 'narrator',
+      text: '风铃的余韵渐渐融入远方悠长的汽笛与海潮之中，像一首轻轻奏响的尾声，替这趟跨越十年的寻星之旅画下最温暖的句点。',
+    },
+    { type: 'bgm', id: null, fade: 1200 },
+    { type: 'ambience', id: null, fade: 900 },
     { type: 'sfx', id: 'sfx_achievement' },
     { type: 'achievement', id: 'ach_ri_true' },
     {

@@ -72,7 +72,10 @@ if (!pkg.name || !pkg.main) err('desktop/package.json missing name or main');
 
 // 3. Validate art & audio assets on disk
 for (const id of ['xiayin', 'ri']) {
-  for (const ex of ['normal', 'happy', 'shy', 'surprised', 'sad']) {
+  const exprs = id === 'ri'
+    ? ['normal', 'happy', 'shy', 'surprised', 'sad', 'yukata_normal', 'yukata_happy', 'yukata_shy', 'yukata_surprised', 'yukata_sad']
+    : ['normal', 'happy', 'shy', 'surprised', 'sad', 'yukata_normal', 'yukata_happy', 'yukata_shy', 'yukata_surprised'];
+  for (const ex of exprs) {
     checkFile(`game/assets/sprites/${id}_${ex}.png`, 50_000);
   }
 }
@@ -88,6 +91,22 @@ for (const id of eventCgs) {
 }
 for (const cap of ['header_460x215.png', 'main_capsule_616x353.png', 'library_600x900.png', 'hero_1920x620.png']) {
   checkFile(`desktop/steam/capsules/${cap}`, 15_000);
+}
+// Validate optional animated WebM / MP4 loops declared in manifest
+const videoEntries = [
+  manifest.KEY_VISUAL,
+  ...Object.values(manifest.BACKGROUNDS || {}),
+  ...eventCgList,
+].filter((e) => e && (e.videoMp4Src || e.videoSrc));
+for (const entry of videoEntries) {
+  if (entry.videoMp4Src) checkFile(`game/${entry.videoMp4Src}`, 50_000);
+  if (entry.videoSrc) checkFile(`game/${entry.videoSrc}`, 50_000);
+}
+// Validate chapter eyecatch illustrations declared in manifest
+for (const entry of Object.values(manifest.CHAPTER_EYECATCHES || {})) {
+  if (entry && entry.src) {
+    checkFile(`game/${entry.src}`, 20_000);
+  }
 }
 
 const bgmList = Array.isArray(manifest.BGM_TRACKS) ? manifest.BGM_TRACKS : Object.values(manifest.BGM_TRACKS || {});
@@ -115,6 +134,7 @@ checkFile('game/assets/audio/voice/vo_sample_ri.ogg', 2_000);
 const VALID_TYPES = new Set([
   'chapter', 'bg', 'cg', 'cg_clear', 'char', 'char_hide', 'bgm', 'ambience', 'sfx',
   'particles', 'fx', 'say', 'choice', 'set', 'affection', 'achievement', 'jump', 'ending',
+  'video',
 ]);
 const NTR_TERMS = ['ntr', '绿帽', '出轨', '背叛感情', '偷情', '戴绿', '寝取', '夺爱'];
 const usedBgm = new Set();
@@ -149,6 +169,9 @@ function walkCmds(cmds, fname, lbl) {
     }
     if (cmd.type === 'ending') {
       seenEnd.add(cmd.id);
+      if (cmd.triggerCredits !== false) {
+        usedBgm.add('bgm_ending_vocal');
+      }
     }
     if (cmd.type === 'jump' && !flat[cmd.label]) {
       err(`Broken jump target '${cmd.label}' in ${lbl}`);

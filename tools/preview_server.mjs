@@ -29,6 +29,8 @@ const MIME = {
   '.ogg': 'audio/ogg',
   '.mp3': 'audio/mpeg',
   '.wav': 'audio/wav',
+  '.webm': 'video/webm',
+  '.mp4': 'video/mp4',
   '.ico': 'image/x-icon',
 };
 
@@ -79,7 +81,9 @@ const server = http.createServer((req, res) => {
     const baseHeaders = {
       'Content-Type': contentType,
       'Accept-Ranges': 'bytes',
-      'Cache-Control': 'no-cache',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      ETag: `"${stat.size}-${Math.trunc(stat.mtimeMs)}"`,
+      'Last-Modified': stat.mtime.toUTCString(),
     };
 
     if (range) {

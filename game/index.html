@@ -45,6 +45,7 @@
       <section id="screen-title" class="screen screen-title" aria-label="主标题画面">
         <div class="title-bg-wrap">
           <img id="title-kv-img" class="title-kv-img" alt="夏末的星轨邮局 主视觉" />
+          <video id="title-kv-video" class="title-kv-video" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
           <div class="title-scrim" aria-hidden="true"></div>
         </div>
 
@@ -118,14 +119,31 @@
         <!-- Affection Shimmer Badge Pool -->
         <div id="affection-layer" class="affection-layer" aria-hidden="true"></div>
 
-        <!-- Chapter Intertitle Card -->
+        <!-- Chapter Intertitle Eyecatch Card -->
         <div id="chapter-card" class="chapter-card" role="status">
+          <div class="cc-bg-wrap" aria-hidden="true">
+            <img id="chapter-card-img" class="cc-bg-img" alt="" />
+            <div class="cc-vignette"></div>
+          </div>
+          <div class="cc-postcard-border" aria-hidden="true"></div>
+          <div class="cc-stamp" aria-hidden="true">
+            <div class="cc-stamp-ring">
+              <span class="cc-stamp-top">潮見町郵便局</span>
+              <span id="chapter-card-stamp-date" class="cc-stamp-mid">08.21</span>
+              <span id="chapter-card-stamp-code" class="cc-stamp-bot">SHIOMI</span>
+            </div>
+          </div>
           <div class="cc-frame">
-            <div id="chapter-card-date" class="cc-date"></div>
+            <div class="cc-meta-row">
+              <span id="chapter-card-route" class="cc-route-tag"></span>
+              <span class="cc-meta-dot" aria-hidden="true">·</span>
+              <span id="chapter-card-date" class="cc-date"></span>
+            </div>
             <div class="cc-ornament" aria-hidden="true"></div>
             <div id="chapter-card-title" class="cc-title"></div>
             <div id="chapter-card-subtitle" class="cc-subtitle"></div>
           </div>
+          <div class="cc-hint" aria-hidden="true">点击或按空格继续 · CLICK TO CONTINUE</div>
         </div>
 
         <!-- Choice Overlay -->

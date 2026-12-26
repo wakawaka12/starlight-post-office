@@ -1,6 +1,6 @@
 # 《夏末的星轨邮局》 / Starlight Post Office at Summer's End
 
-一款 Steam 发行规格的 **100% 纯爱治愈系海岸视觉小说**（零 NTR、全女主日语配音、约 2.5–3.5 小时全线流程）。
+一款 Steam 发行规格的 **100% 纯爱治愈系海岸视觉小说**（零 NTR、全女主日语配音、约 6.7 万汉字 / 4.2 小时全语音流程）。
 
 界面与视觉系统采用 **Warm Japanese Coastal Stationery & Twilight Glass** 语言（温润象牙纸白 `#F8F3E8`、星夜暮光玻璃 `#0E1626`、古铜金细线 `#D4AF6A`、林夏音珊瑚暮霞 `#E87A5D`、白川璃星光鸢尾蓝 `#6B8FD4`），零外部 CDN 依赖，可完全离线运行。
 
@@ -102,3 +102,15 @@ starlight-post-office/
 - **画廊与角色档案**：7 张事件 CG + 主视觉大图灯箱（支持方向键切换）；角色档案室支持 5 差分表情实时预览与语音试听。
 - **9 轨音乐鉴赏室**：附作曲家手记、BPM/调性信息，以及基于 WebAudio `AnalyserNode` 的实时频谱柱（带优雅平滑回退）。
 - **审阅便利开关**：在「系统设置 → 显示与文本」中提供 `解锁全章节预览 (审阅模式)`，方便随时通过章节流程图跳转体验任意路线。
+
+---
+
+## 质量校验与工程导出
+
+```bash
+# 运行自动化剧本与资源 QA 校验（标签可达性、CG/BGM/结局/成就覆盖、零 NTR 检测）
+node tools/validate_game.mjs
+
+# 一键无损导出为 WebGAL Terre Steam Edition 工程
+node tools/export_webgal.mjs
+```
